@@ -1,0 +1,124 @@
+{
+  "info": {
+    "name": "BrightPath Learning API",
+    "description": "",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "All Lessons",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/lessons",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["lessons"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"John\",\n    \"phone\": \"07123456789\",\n    \"lessons\": [\n        {\n            \"lessonId\": 1001,\n            \"spaces\": 2\n        },\n        {\n            \"lessonId\": 1004,\n            \"spaces\": 1\n        }\n    ]\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "http://localhost:3001/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["orders"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Lesson Availability",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"spaces\": 3\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "http://localhost:3001/lessons/1001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["lessons", "1001"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Lesson Attributes",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"price\": 45,\n    \"location\": \"Hendon\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "http://localhost:3001/lessons/1001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["lessons", "1001"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Nonexistent Lesson",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"spaces\": 3\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "http://localhost:3001/lessons/9999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["lessons", "9999"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Restore Lesson Attributes",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"spaces\": 5,\n    \"price\": 40,\n    \"location\": \"Finchley\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "http://localhost:3001/lessons/1001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["lessons", "1001"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
