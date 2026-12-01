@@ -1,9 +1,10 @@
 require("dotenv").config();
+const cors = require("cors");
 const express = require("express");
 const { MongoClient } = require("mongodb");
 const app = express();
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 
 const client = new MongoClient(process.env.MONGODB_URI);
 
@@ -18,12 +19,25 @@ async function connectDB() {
 
         app.listen(PORT, () => {
             console.log(`Server running on port ${PORT}`);
-            console.log('http://localhost:3000/')
+            console.log(`http://localhost:${PORT}/`)
         });
     } catch (error) {
         console.error("Database connection failed:", error);
     }
 }
+
+app.use((req, res, next) => {
+    console.log(`${req.method} ${req.url}`);
+    next();
+});
+
+app.use(express.json());
+
+app.use("/images", express.static("images"));
+
+app.use("/images", (req, res) => {
+    res.status(404).send("Image not found");
+});
 
 app.get("/", (req, res) => {
     res.send("BrightPath Learning API is running");
