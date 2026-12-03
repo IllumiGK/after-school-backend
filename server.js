@@ -1,17 +1,20 @@
+// ***** IMPORTS & DEFINITIONS ***** //
 require("dotenv").config();
 const cors = require("cors");
 const express = require("express");
+const path = require("path");
 const { MongoClient } = require("mongodb");
+
 const app = express();
-
+const publicPath = path.resolve(__dirname, "images");
 const PORT = process.env.PORT || 3001;
-
 const client = new MongoClient(process.env.MONGODB_URI);
 
 const db = client.db("brightpath");
 const lessonsCollection = db.collection("lessons");
 const ordersCollection = db.collection("orders");
 
+// ***** DATABASE CONNECTION ***** //
 async function connectDB() {
     try {
         await client.connect();
@@ -26,30 +29,29 @@ async function connectDB() {
     }
 }
 
-app.use((req, res, next) => {
+// ***** MIDDLEWARE STACK ***** //
+app.use((req, res, next) => { // logger
     console.log(`${req.method} ${req.url}`);
     next();
 });
-
-app.use(cors());
-
-app.use(express.json());
-
-app.use("/images", express.static("images"));
-
-app.use("/images", (req, res) => {
+app.use(cors()); // cors
+app.use(express.json()); // JSON body parsing
+app.use("/images", express.static(publicPath)); // static images
+app.use("/images", (req, res) => { // image not found error
     res.status(404).send("Image not found");
 });
+// ***** END OF STACK ***** //
 
-app.get("/", (req, res) => {
+// ***** ROUTING FUNCTIONS ***** //
+app.get("/", (req, res) => { // tester
     res.send("BrightPath Learning API is running");
 });
 
-app.get("/about", (req, res) => {
+app.get("/about", (req, res) => { // tester
     res.send("BrightPath Learning lesson booking service");
 });
 
-app.get("/lessons", async (req, res) => {
+app.get("/lessons", async (req, res) => { // FOR FRONTEND DISPLAY OF LESSONS
     try {
         const lessons = await lessonsCollection.find({}).toArray();
         res.json(lessons);
@@ -59,7 +61,7 @@ app.get("/lessons", async (req, res) => {
     }
 });
 
-app.post("/orders", async (req, res) => {
+app.post("/orders", async (req, res) => { // TO RECORD FRONTEND ORDER REQUESTS FROM CUSTOMERS
     try {
         const order = req.body;
 
@@ -75,7 +77,7 @@ app.post("/orders", async (req, res) => {
     }
 });
 
-app.put("/lessons/:id", async (req, res) => {
+app.put("/lessons/:id", async (req, res) => { // TO UPDATE LESSON ATTRIBUTES
     try {
         const lessonId = Number(req.params.id);
         const updates = req.body;
@@ -97,5 +99,6 @@ app.put("/lessons/:id", async (req, res) => {
         res.status(500).json({ error: "Failed to update lesson" });
     }
 });
+// ***** END OF FUNCTIONS ***** //
 
 connectDB();
