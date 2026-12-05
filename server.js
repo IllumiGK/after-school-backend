@@ -13,6 +13,7 @@ const client = new MongoClient(process.env.MONGODB_URI);
 const db = client.db("brightpath");
 const lessonsCollection = db.collection("lessons");
 const ordersCollection = db.collection("orders");
+const teachersCollection = db.collection("teachers");
 
 // ***** DATABASE CONNECTION ***** //
 async function connectDB() {
@@ -71,6 +72,8 @@ app.get("/search", async (req, res) => {
             return (
                 lesson.subject.toLowerCase().includes(searchTerm) || 
                 lesson.location.toLowerCase().includes(searchTerm) ||
+                lesson.teacherFirstName.toLowerCase().includes(searchTerm) ||
+                lesson.teacherLastName.toLowerCase().includes(searchTerm) ||
                 String(lesson.price).includes(searchTerm) ||
                 String(lesson.spaces).includes(searchTerm)
             );

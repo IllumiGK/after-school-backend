@@ -6,6 +6,8 @@
         "location": "Finchley",
         "price": 40,
         "spaces": 5,
+        "teacherFirstName": "James",
+        "teacherLastName": "Wilson",
         "icon": "fa-calculator"
     },
     {
@@ -14,6 +16,8 @@
         "location": "Hendon",
         "price": 50,
         "spaces": 5,
+        "teacherFirstName": "Sarah",
+        "teacherLastName": "Patel",
         "icon": "fa-laptop"
     },
     {
@@ -22,6 +26,8 @@
         "location": "Euston",
         "price": 45,
         "spaces": 5,
+        "teacherFirstName": "Sarah",
+        "teacherLastName": "Patel",
         "icon": "fa-flask"
     },
     {
@@ -30,6 +36,8 @@
         "location": "Euston",
         "price": 40,
         "spaces": 5,
+        "teacherFirstName": "Emily",
+        "teacherLastName": "Brown",
         "icon": "fa-music"
     },
     {
@@ -38,6 +46,8 @@
         "location": "Camden",
         "price": 25,
         "spaces": 5,
+        "teacherFirstName": "Emily",
+        "teacherLastName": "Brown",
         "icon": "fa-paint-brush"
     },
     {
@@ -46,6 +56,8 @@
         "location": "Hendon",
         "price": 35,
         "spaces": 5,
+        "teacherFirstName": "Daniel",
+        "teacherLastName": "Smith",
         "icon": "fa-book"
     },
     {
@@ -54,6 +66,8 @@
         "location": "Finchley",
         "price": 55,
         "spaces": 5,
+        "teacherFirstName": "James",
+        "teacherLastName": "Wilson",
         "icon": "fa-magnet"
     },
     {
@@ -62,6 +76,8 @@
         "location": "Camden",
         "price": 25,
         "spaces": 5,
+        "teacherFirstName": "Olivia",
+        "teacherLastName": "Taylor",
         "icon": "fa-globe"
     },
     {
@@ -70,6 +86,8 @@
         "location": "Euston",
         "price": 40,
         "spaces": 5,
+        "teacherFirstName": "Daniel",
+        "teacherLastName": "Smith",
         "icon": "fa-university"
     },
     {
@@ -78,6 +96,8 @@
         "location": "Hendon",
         "price": 35,
         "spaces": 5,
+        "teacherFirstName": "Olivia",
+        "teacherLastName": "Taylor",
         "icon": "fa-camera"
     }
 ]
