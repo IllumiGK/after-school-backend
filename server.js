@@ -52,6 +52,29 @@ app.get("/about", (req, res) => { // tester
     res.send("BrightPath Learning lesson booking service");
 });
 
+app.get("/enrolment/:lessonid", async (req, res) => {
+    try {
+        const lessonId = Number(req.params.lessonid);
+        const orders = await ordersCollection.find({}).toArray();
+
+        let enrolment = 0;
+
+        for (const order of orders) {
+            for (const lesson of order.lessons) {
+                if (lesson.lessonId === lessonId) {
+                    enrolment += lesson.spaces;
+                }
+            }
+        }
+
+        res.json({ lessonId: lessonId, enrolment: enrolment });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Failed to retrieve enrolment" });
+    }
+});
+
 app.get("/lessons", async (req, res) => { // FOR FRONTEND DISPLAY OF LESSONS
     try {
         const lessons = await lessonsCollection.find({}).toArray();
