@@ -62,6 +62,16 @@ app.get("/lessons", async (req, res) => { // FOR FRONTEND DISPLAY OF LESSONS
     }
 });
 
+app.get("/teachers", async (req, res) => {
+    try {
+        const teachers = await teachersCollection.find({}).toArray();
+        res.json(teachers);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Failed to retrieve teachers" });
+    }
+});
+
 app.get("/search", async (req, res) => {
     try {
         const searchTerm = (req.query.q || "").toLowerCase();
