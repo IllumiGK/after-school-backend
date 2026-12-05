@@ -61,6 +61,28 @@ app.get("/lessons", async (req, res) => { // FOR FRONTEND DISPLAY OF LESSONS
     }
 });
 
+app.get("/search", async (req, res) => {
+    try {
+        const searchTerm = (req.query.q || "").toLowerCase();
+
+        const lessons = await lessonsCollection.find({}).toArray();
+
+        const results = lessons.filter(function(lesson) {
+            return (
+                lesson.subject.toLowerCase().includes(searchTerm) || 
+                lesson.location.toLowerCase().includes(searchTerm) ||
+                String(lesson.price).includes(searchTerm) ||
+                String(lesson.spaces).includes(searchTerm)
+            );
+        });
+
+        res.json(results);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Search failed"});
+    }
+})
+
 app.post("/orders", async (req, res) => { // TO RECORD FRONTEND ORDER REQUESTS FROM CUSTOMERS
     try {
         const order = req.body;
